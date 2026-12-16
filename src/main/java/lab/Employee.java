@@ -20,7 +20,7 @@ public record Employee(String name, BigDecimal monthlySalary) {
     }
 
     public BigDecimal calculateBonus() {
-        int percent = monthlySalary.compareTo(THRESHOLD) <= 0 ? 10 : 15;
+        int percent = monthlySalary.compareTo(THRESHOLD) < 0 ? 10 : 15;
         return monthlySalary.multiply(BigDecimal.valueOf(percent, 2))
                 .setScale(2, RoundingMode.HALF_UP);
     }
